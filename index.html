@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estreno Arctic Monkeys</title>
+    <style>
+        /* Importamos tu fuente local */
+        @font-face {
+            font-family: 'MiFuenteCustom';
+            src: url('fuente.ttf') format('truetype');
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #121212;
+            color: white;
+            /* Aplicamos la fuente a todo el cuerpo */
+            font-family: 'MiFuenteCustom', Arial, sans-serif;
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        h2 {
+            font-weight: 600;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            color: #aaaaaa;
+            text-transform: uppercase;
+            font-size: 1.5rem;
+        }
+
+        #contador {
+            font-size: 8rem; /* Aumenté un poco el tamaño para lucir la fuente */
+            line-height: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Estreno Arctic Monkeys</h2>
+        <div id="contador">00:00:00</div>
+    </div>
+
+    <script>
+        function actualizarContador() {
+            const ahora = new Date();
+            
+            // Meta: Mañana a las 12:00 PM
+            let fechaObjetivo = new Date();
+            fechaObjetivo.setDate(ahora.getDate() + 1);
+            fechaObjetivo.setHours(12, 0, 0, 0);
+
+            const diferencia = fechaObjetivo - ahora;
+
+            if (diferencia <= 0) {
+                document.getElementById("contador").innerHTML = "¡YA DISPONIBLE!";
+                return;
+            }
+
+            const horas = Math.floor(diferencia / (1000 * 60 * 60));
+            const minutos = Math.floor((diferencia % (1000 * 60 * 60)) / (1000 * 60));
+            const segundos = Math.floor((diferencia % (1000 * 60)) / 1000);
+
+            const h = horas.toString().padStart(2, '0');
+            const m = minutos.toString().padStart(2, '0');
+            const s = segundos.toString().padStart(2, '0');
+
+            document.getElementById("contador").innerText = `${h}:${m}:${s}`;
+        }
+
+        setInterval(actualizarContador, 1000);
+        actualizarContador();
+    </script>
+
+</body>
+</html>
